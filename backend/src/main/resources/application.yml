@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: pelu-store
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pelustore
+    username: ${DB_USERNAME:pelustore}
+    password: ${DB_PASSWORD:pelustore}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    expiration-ms: 86400000
+
+logging:
+  level:
+    com.pelustore: DEBUG
+    org.hibernate.SQL: WARN

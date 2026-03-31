@@ -1,0 +1,32 @@
+version: "3.9"
+
+# Docker Compose para desarrollo local
+# Levanta solo la base de datos; backend y frontend corren en local con hot-reload
+#
+# Uso:
+#   docker compose -f docker-compose.dev.yml up -d
+#   cd backend && mvn spring-boot:run
+#   cd frontend && npm run dev
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pelustore-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pelustore
+      POSTGRES_USER: pelustore
+      POSTGRES_PASSWORD: pelustore
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pelustore -d pelustore"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  postgres_dev_data:
+    driver: local
