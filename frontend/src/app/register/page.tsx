@@ -20,7 +20,7 @@ export default function RegisterPage() {
     setLoading(true)
     try {
       await register({ firstName, lastName, email, password })
-      toast({ title: "Cuenta creada. Ahora puedes iniciar sesión", variant: "success" })
+      toast({ title: "Cuenta creada. Revisa tu email para verificarla", variant: "success" })
       router.push("/login")
     } catch {
       toast({ title: "No se pudo crear la cuenta", variant: "error" })

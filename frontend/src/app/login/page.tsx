@@ -76,6 +76,12 @@ export default function LoginPage() {
           >
             {loading ? "Entrando..." : "Entrar"}
           </button>
+
+          <div className="text-right">
+            <Link href="/forgot-password" className="text-sm text-primary hover:opacity-75 transition-opacity">
+              ¿Olvidaste tu contraseña?
+            </Link>
+          </div>
         </form>
 
         <p className="text-sm text-on-surface/40 mt-6 text-center">

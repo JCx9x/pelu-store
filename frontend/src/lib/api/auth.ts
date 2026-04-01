@@ -15,3 +15,15 @@ export async function register(data: {
   const { data: response } = await api.post<User>("/auth/register", data)
   return response
 }
+
+export async function requestPasswordReset(email: string): Promise<void> {
+  await api.post("/auth/password/forgot", { email })
+}
+
+export async function resetPassword(token: string, newPassword: string): Promise<void> {
+  await api.post("/auth/password/reset", { token, newPassword })
+}
+
+export async function verifyAccount(token: string): Promise<void> {
+  await api.get("/auth/verify-email", { params: { token } })
+}
