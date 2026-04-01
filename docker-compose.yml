@@ -32,6 +32,8 @@ services:
       dockerfile: Dockerfile
     container_name: pelustore-backend
     restart: unless-stopped
+    env_file:
+      - .env
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/pelustore
       SPRING_DATASOURCE_USERNAME: pelustore
@@ -40,6 +42,10 @@ services:
       JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
       APP_JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
       APP_JWT_EXPIRATION_MS: 86400000
+      FRONTEND_BASE_URL: http://localhost:3000
+      EMAIL_FROM_NAME: peluqueria
+      EMAIL_FROM_ADDRESS: onboarding@resend.dev
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
     ports:
       - "8080:8080"
     depends_on:

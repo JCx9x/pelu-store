@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-04-01T09:40:17+0200",
+    date = "2026-04-01T13:42:42+0200",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 17.0.16 (Ubuntu)"
 )
 @Component
@@ -23,6 +23,7 @@ public class UserPersistenceMapperImpl implements UserPersistenceMapper {
             return null;
         }
 
+        boolean emailVerified = false;
         UUID id = null;
         String firstName = null;
         String lastName = null;
@@ -32,6 +33,7 @@ public class UserPersistenceMapperImpl implements UserPersistenceMapper {
         LocalDateTime createdAt = null;
         LocalDateTime updatedAt = null;
 
+        emailVerified = entity.isEmailVerified();
         id = entity.getId();
         firstName = entity.getFirstName();
         lastName = entity.getLastName();
@@ -44,7 +46,7 @@ public class UserPersistenceMapperImpl implements UserPersistenceMapper {
         UserRole role = toRole(entity.getRole());
         Address address = toAddress(entity);
 
-        User user = new User( id, firstName, lastName, email, password, role, address, active, createdAt, updatedAt );
+        User user = new User( id, firstName, lastName, email, password, role, address, active, emailVerified, createdAt, updatedAt );
 
         return user;
     }
@@ -71,6 +73,7 @@ public class UserPersistenceMapperImpl implements UserPersistenceMapper {
         userJpaEntity.setCity( domain.getAddress() != null ? domain.getAddress().city() : null );
         userJpaEntity.setPostalCode( domain.getAddress() != null ? domain.getAddress().postalCode() : null );
         userJpaEntity.setCountry( domain.getAddress() != null ? domain.getAddress().country() : null );
+        userJpaEntity.setEmailVerified( domain.isEmailVerified() );
 
         return userJpaEntity;
     }

@@ -13,11 +13,12 @@ public class User {
     private UserRole role;
     private Address address;
     private boolean active;
+    private boolean emailVerified;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
     public User(UUID id, String firstName, String lastName, String email,
-                String password, UserRole role, Address address, boolean active,
+                String password, UserRole role, Address address, boolean active, boolean emailVerified,
                 LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.firstName = firstName;
@@ -27,12 +28,13 @@ public class User {
         this.role = role;
         this.address = address;
         this.active = active;
+        this.emailVerified = emailVerified;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
 
     public static User create(String firstName, String lastName, String email, String encodedPassword, UserRole role) {
-        return new User(null, firstName, lastName, email, encodedPassword, role, null, true,
+        return new User(null, firstName, lastName, email, encodedPassword, role, null, true, false,
                 LocalDateTime.now(), LocalDateTime.now());
     }
 
@@ -55,6 +57,16 @@ public class User {
         this.updatedAt = LocalDateTime.now();
     }
 
+    public void markEmailVerified() {
+        this.emailVerified = true;
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    public void changePassword(String encodedPassword) {
+        this.password = encodedPassword;
+        this.updatedAt = LocalDateTime.now();
+    }
+
     // Getters
     public UUID getId() { return id; }
     public String getFirstName() { return firstName; }
@@ -64,6 +76,7 @@ public class User {
     public UserRole getRole() { return role; }
     public Address getAddress() { return address; }
     public boolean isActive() { return active; }
+    public boolean isEmailVerified() { return emailVerified; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
 

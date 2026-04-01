@@ -1,6 +1,7 @@
 package com.pelustore.auth.application.usecase;
 
 import com.pelustore.auth.application.port.in.LoginUseCase;
+import com.pelustore.auth.domain.exception.AccountNotVerifiedException;
 import com.pelustore.auth.domain.exception.UnauthorizedException;
 import com.pelustore.common.infrastructure.security.JwtTokenProvider;
 import com.pelustore.user.application.port.out.UserRepositoryPort;
@@ -32,6 +33,9 @@ public class LoginService implements LoginUseCase {
 
         if (!passwordEncoder.matches(password, user.getPassword())) {
             throw new UnauthorizedException();
+        }
+        if (!user.isEmailVerified()) {
+            throw new AccountNotVerifiedException();
         }
 
         UserDetails userDetails = org.springframework.security.core.userdetails.User.builder()

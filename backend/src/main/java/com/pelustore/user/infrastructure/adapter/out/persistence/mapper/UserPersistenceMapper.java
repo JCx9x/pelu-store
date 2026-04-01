@@ -12,6 +12,7 @@ public interface UserPersistenceMapper {
 
     @Mapping(target = "role", expression = "java(toRole(entity.getRole()))")
     @Mapping(target = "address", expression = "java(toAddress(entity))")
+    @Mapping(target = "emailVerified", source = "emailVerified")
     User toDomain(UserJpaEntity entity);
 
     @Mapping(target = "role", expression = "java(domain.getRole().name())")
@@ -19,6 +20,7 @@ public interface UserPersistenceMapper {
     @Mapping(target = "city", expression = "java(domain.getAddress() != null ? domain.getAddress().city() : null)")
     @Mapping(target = "postalCode", expression = "java(domain.getAddress() != null ? domain.getAddress().postalCode() : null)")
     @Mapping(target = "country", expression = "java(domain.getAddress() != null ? domain.getAddress().country() : null)")
+    @Mapping(target = "emailVerified", expression = "java(domain.isEmailVerified())")
     UserJpaEntity toEntity(User domain);
 
     default String toRoleString(UserRole role) {
