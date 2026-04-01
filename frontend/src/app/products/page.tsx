@@ -16,22 +16,30 @@ export default function ProductsPage() {
   const isLoading = selectedCategory ? loadingCategory : loadingAll
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h1 className="text-3xl font-bold text-stone-800 mb-8">Nuestros productos</h1>
+    <div className="bg-surface min-h-screen">
+      {/* Page header */}
+      <div className="bg-surface-low border-b border-outline-variant/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-primary mb-2">Catálogo</p>
+          <h1 className="font-serif text-4xl font-bold text-on-surface">Nuestros productos</h1>
+        </div>
+      </div>
 
-      <div className="flex flex-col md:flex-row gap-8">
-        {/* Filters */}
-        <aside className="w-full md:w-56 flex-shrink-0">
-          <ProductFilters
-            categories={categories ?? []}
-            selectedCategoryId={selectedCategory}
-            onCategoryChange={setSelectedCategory}
-          />
-        </aside>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-col md:flex-row gap-10">
+          {/* Filters */}
+          <aside className="w-full md:w-52 flex-shrink-0">
+            <ProductFilters
+              categories={categories ?? []}
+              selectedCategoryId={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+            />
+          </aside>
 
-        {/* Grid */}
-        <div className="flex-1">
-          <ProductGrid products={products} isLoading={isLoading} />
+          {/* Grid */}
+          <div className="flex-1">
+            <ProductGrid products={products} isLoading={isLoading} />
+          </div>
         </div>
       </div>
     </div>

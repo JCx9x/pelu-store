@@ -3,8 +3,31 @@
 @tailwind utilities;
 
 :root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
+  /* Core surface hierarchy */
+  --background: #fbf9f7;
+  --foreground: #1b1c1b;
+
+  /* Primary */
+  --primary: #b90064;
+  --primary-container: #e6007e;
+  --on-primary: #ffffff;
+
+  /* Surfaces */
+  --surface: #fbf9f7;
+  --surface-dim: #dbdad8;
+  --surface-low: #f5f3f1;
+  --surface-container: #efedec;
+  --surface-high: #eae8e6;
+  --surface-highest: #e4e2e0;
+  --surface-lowest: #ffffff;
+
+  /* Outlines */
+  --outline: #8e6f77;
+  --outline-variant: #e2bdc7;
+
+  /* On surface */
+  --on-surface: #1b1c1b;
+  --on-surface-variant: #5a3f47;
 }
 
 body {
@@ -19,5 +42,38 @@ body {
 
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Hide scrollbar utility */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  /* Ghost border — felt more than seen */
+  .border-ghost {
+    border: 1px solid rgba(226, 189, 199, 0.2);
+  }
+
+  /* Primary gradient for CTAs */
+  .bg-primary-gradient {
+    background: linear-gradient(135deg, #b90064 0%, #e6007e 100%);
+  }
+
+  /* Editorial shadow */
+  .shadow-editorial {
+    box-shadow: 0 20px 50px rgba(27, 28, 27, 0.04);
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(251, 249, 247, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 }

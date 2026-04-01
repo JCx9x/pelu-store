@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn compile:*)",
+      "Bash(java -version)",
+      "Bash(mvn -version)",
+      "Bash(claude mcp:*)",
+      "WebFetch(domain:stitch.googleapis.com)",
+      "mcp__stitch__list_projects",
+      "mcp__stitch__list_screens",
+      "mcp__stitch__get_screen",
+      "WebFetch(domain:contribution.usercontent.google.com)",
+      "Bash(npx tailwindcss:*)",
+      "Bash(node -e \"const config = require\\(''''./tailwind.config.ts''''\\); console.log\\(JSON.stringify\\(config, null, 2\\)\\)\")"
+    ]
+  }
+}

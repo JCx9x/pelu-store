@@ -13,7 +13,7 @@ export async function getCategory(id: string): Promise<Category> {
 
 export async function createCategory(data: {
   name: string
-  description: string
+  description?: string
   slug: string
 }): Promise<Category> {
   const { data: response } = await api.post<Category>("/categories", data)

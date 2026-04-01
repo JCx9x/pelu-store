@@ -30,66 +30,87 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="max-w-md mx-auto px-4 py-14">
-      <h1 className="text-3xl font-bold text-stone-800 mb-2">Crear cuenta</h1>
-      <p className="text-stone-500 mb-8">Regístrate para comprar y seguir tus pedidos.</p>
+    <div className="min-h-screen bg-surface-low flex items-center justify-center px-4 py-16">
+      <div className="w-full max-w-md">
+        {/* Header */}
+        <div className="mb-10">
+          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-primary mb-3">Únete</p>
+          <h1 className="font-serif text-4xl font-bold text-on-surface mb-2">Crear cuenta</h1>
+          <p className="text-on-surface/50 text-sm">Regístrate para comprar y seguir tus pedidos.</p>
+        </div>
 
-      <form onSubmit={onSubmit} className="space-y-4 bg-white border border-stone-200 rounded-2xl p-6">
-        <div className="grid grid-cols-2 gap-3">
+        <form onSubmit={onSubmit} className="bg-surface-lowest shadow-editorial rounded-sm p-8 space-y-6">
+          <div className="grid grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-semibold tracking-wider uppercase text-on-surface/50 mb-2">
+                Nombre
+              </label>
+              <input
+                required
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                className="w-full bg-transparent border-b border-outline-variant/60 px-0 py-2 text-on-surface outline-none focus:border-primary transition-colors placeholder:text-on-surface/30 text-sm"
+                placeholder="Ana"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold tracking-wider uppercase text-on-surface/50 mb-2">
+                Apellido
+              </label>
+              <input
+                required
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                className="w-full bg-transparent border-b border-outline-variant/60 px-0 py-2 text-on-surface outline-none focus:border-primary transition-colors placeholder:text-on-surface/30 text-sm"
+                placeholder="García"
+              />
+            </div>
+          </div>
+
           <div>
-            <label className="block text-sm text-stone-700 mb-1">Nombre</label>
+            <label className="block text-xs font-semibold tracking-wider uppercase text-on-surface/50 mb-2">
+              Email
+            </label>
             <input
+              type="email"
               required
-              value={firstName}
-              onChange={(e) => setFirstName(e.target.value)}
-              className="w-full rounded-lg border border-stone-300 px-3 py-2 outline-none focus:ring-2 focus:ring-primary-300"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full bg-transparent border-b border-outline-variant/60 px-0 py-2 text-on-surface outline-none focus:border-primary transition-colors placeholder:text-on-surface/30 text-sm"
+              placeholder="tucorreo@ejemplo.com"
             />
           </div>
+
           <div>
-            <label className="block text-sm text-stone-700 mb-1">Apellido</label>
+            <label className="block text-xs font-semibold tracking-wider uppercase text-on-surface/50 mb-2">
+              Contraseña
+            </label>
             <input
+              type="password"
               required
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-              className="w-full rounded-lg border border-stone-300 px-3 py-2 outline-none focus:ring-2 focus:ring-primary-300"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full bg-transparent border-b border-outline-variant/60 px-0 py-2 text-on-surface outline-none focus:border-primary transition-colors placeholder:text-on-surface/30 text-sm"
+              placeholder="••••••••"
             />
           </div>
-        </div>
 
-        <div>
-          <label className="block text-sm text-stone-700 mb-1">Email</label>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 outline-none focus:ring-2 focus:ring-primary-300"
-          />
-        </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-primary-gradient text-white py-3.5 font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity rounded-sm text-sm mt-2"
+          >
+            {loading ? "Creando..." : "Crear cuenta"}
+          </button>
+        </form>
 
-        <div>
-          <label className="block text-sm text-stone-700 mb-1">Contraseña</label>
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 outline-none focus:ring-2 focus:ring-primary-300"
-          />
-        </div>
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full rounded-full bg-primary-500 text-white py-2.5 font-medium hover:bg-primary-600 disabled:opacity-60"
-        >
-          {loading ? "Creando..." : "Crear cuenta"}
-        </button>
-      </form>
-
-      <p className="text-sm text-stone-500 mt-4">
-        ¿Ya tienes cuenta? <Link href="/login" className="text-primary-600 hover:underline">Inicia sesión</Link>
-      </p>
+        <p className="text-sm text-on-surface/40 mt-6 text-center">
+          ¿Ya tienes cuenta?{" "}
+          <Link href="/login" className="text-primary font-semibold hover:opacity-75 transition-opacity">
+            Inicia sesión
+          </Link>
+        </p>
+      </div>
     </div>
   )
 }
