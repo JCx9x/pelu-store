@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import Link from "next/link"
-import { ArrowLeft, ShoppingCart, Minus, Plus } from "lucide-react"
+import { ArrowLeft, ShoppingCart, Minus, Plus, ChevronLeft, ChevronRight } from "lucide-react"
 import { useProductBySlug } from "@/hooks/useProducts"
 import { useAddToCart } from "@/hooks/useCart"
 import { useAuthStore } from "@/store/auth.store"
@@ -15,6 +15,7 @@ export default function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const router = useRouter()
   const [quantity, setQuantity] = useState(1)
+  const [activeIndex, setActiveIndex] = useState(0)
   const { data: product, isLoading } = useProductBySlug(slug)
   const addToCart = useAddToCart()
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated())
@@ -36,7 +37,12 @@ export default function ProductDetailPage() {
   if (isLoading) {
     return (
       <div className="max-w-6xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 gap-16">
-        <Skeleton className="aspect-square rounded-sm" />
+        <div className="space-y-3">
+          <Skeleton className="aspect-square rounded-sm" />
+          <div className="flex gap-2">
+            {[1, 2, 3].map((i) => <Skeleton key={i} className="h-16 w-16 rounded-sm" />)}
+          </div>
+        </div>
         <div className="space-y-6">
           <Skeleton className="h-10 w-3/4" />
           <Skeleton className="h-8 w-1/3" />
@@ -47,6 +53,12 @@ export default function ProductDetailPage() {
   }
 
   if (!product) return null
+
+  const images = product.imageUrls ?? []
+  const hasMultiple = images.length > 1
+
+  const prev = () => setActiveIndex((i) => (i - 1 + images.length) % images.length)
+  const next = () => setActiveIndex((i) => (i + 1) % images.length)
 
   return (
     <div className="bg-surface min-h-screen">
@@ -59,15 +71,67 @@ export default function ProductDetailPage() {
         </Link>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-          {/* Image */}
-          <div className="aspect-square rounded-sm bg-surface-low overflow-hidden shadow-editorial">
-            {product.imageUrls?.[0] ? (
-              <img src={product.imageUrls[0]} alt={product.name} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-outline/30">
-                <svg className="h-24 w-24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+
+          {/* Gallery */}
+          <div className="space-y-3">
+            {/* Main image */}
+            <div className="relative aspect-square rounded-sm bg-surface-low overflow-hidden shadow-editorial group">
+              {images.length > 0 ? (
+                <img
+                  src={images[activeIndex]}
+                  alt={`${product.name} — imagen ${activeIndex + 1}`}
+                  className="w-full h-full object-cover transition-opacity duration-300"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-outline/30">
+                  <svg className="h-24 w-24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+              )}
+
+              {/* Prev / Next arrows */}
+              {hasMultiple && (
+                <>
+                  <button
+                    onClick={prev}
+                    className="absolute left-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-sm bg-surface-lowest/80 backdrop-blur-sm flex items-center justify-center text-on-surface hover:bg-surface-lowest transition-colors opacity-0 group-hover:opacity-100"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    onClick={next}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-sm bg-surface-lowest/80 backdrop-blur-sm flex items-center justify-center text-on-surface hover:bg-surface-lowest transition-colors opacity-0 group-hover:opacity-100"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+
+                  {/* Dot indicator */}
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                    {images.map((_, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setActiveIndex(i)}
+                        className={`h-1.5 rounded-full transition-all ${i === activeIndex ? "w-4 bg-primary" : "w-1.5 bg-on-surface/30"}`}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* Thumbnails */}
+            {hasMultiple && (
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {images.map((url, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveIndex(i)}
+                    className={`flex-shrink-0 h-16 w-16 rounded-sm overflow-hidden border-2 transition-colors ${i === activeIndex ? "border-primary" : "border-transparent hover:border-outline-variant"}`}
+                  >
+                    <img src={url} alt={`Miniatura ${i + 1}`} className="h-full w-full object-cover" />
+                  </button>
+                ))}
               </div>
             )}
           </div>

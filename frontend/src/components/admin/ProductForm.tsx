@@ -1,10 +1,11 @@
 "use client"
 
-import { useForm } from "react-hook-form"
+import { useForm, Controller } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { useCategories } from "@/hooks/useCategories"
 import type { Product } from "@/types"
+import { ImageUpload } from "./ImageUpload"
 
 const schema = z.object({
   name: z.string().min(2, "Nombre obligatorio"),
@@ -14,7 +15,7 @@ const schema = z.object({
   currency: z.string().default("EUR"),
   categoryId: z.string().uuid("Selecciona una categoría"),
   status: z.enum(["ACTIVE", "INACTIVE"]).default("ACTIVE"),
-  imageUrls: z.string().optional(),
+  imageUrls: z.array(z.string()).default([]),
 })
 
 type FormData = z.infer<typeof schema>
@@ -28,7 +29,7 @@ interface Props {
 export function ProductForm({ product, onSubmit, isLoading }: Props) {
   const { data: categories } = useCategories()
 
-  const { register, handleSubmit, formState: { errors }, setValue, watch } = useForm<FormData>({
+  const { register, handleSubmit, control, formState: { errors }, setValue } = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       name: product?.name ?? "",
@@ -38,27 +39,25 @@ export function ProductForm({ product, onSubmit, isLoading }: Props) {
       currency: product?.currency ?? "EUR",
       categoryId: product?.categoryId ?? "",
       status: product?.status ?? "ACTIVE",
-      imageUrls: product?.imageUrls?.join(", ") ?? "",
+      imageUrls: product?.imageUrls ?? [],
     },
   })
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const slug = e.target.value.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")
-    if (!product) setValue("slug", slug)
-  }
-
-  const handleFormSubmit = (data: FormData) => {
-    const imageUrls = data.imageUrls
-      ? data.imageUrls.split(",").map((u) => u.trim()).filter(Boolean)
-      : []
-    onSubmit({ ...data, imageUrls })
+    if (!product) {
+      const slug = e.target.value
+        .toLowerCase()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, "")
+      setValue("slug", slug)
+    }
   }
 
   const inputClass = "w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"
   const errorClass = "text-red-500 text-xs mt-1"
 
   return (
-    <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-stone-700 mb-1">Nombre</label>
         <input {...register("name", { onChange: handleNameChange })} className={inputClass} />
@@ -103,10 +102,14 @@ export function ProductForm({ product, onSubmit, isLoading }: Props) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-stone-700 mb-1">
-          URLs de imágenes <span className="text-stone-400">(separadas por coma)</span>
-        </label>
-        <input {...register("imageUrls")} className={inputClass} placeholder="https://..., https://..." />
+        <label className="block text-sm font-medium text-stone-700 mb-2">Imágenes</label>
+        <Controller
+          name="imageUrls"
+          control={control}
+          render={({ field }) => (
+            <ImageUpload value={field.value} onChange={field.onChange} />
+          )}
+        />
       </div>
 
       <button

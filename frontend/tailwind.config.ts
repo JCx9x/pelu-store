@@ -63,7 +63,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['var(--font-noto-serif)', 'Georgia', 'serif'],
+        serif: ['var(--font-el-messiri)', 'Georgia', 'serif'],
         sans:  ['var(--font-manrope)', 'system-ui', 'sans-serif'],
       },
       scale: {

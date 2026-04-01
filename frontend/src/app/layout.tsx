@@ -1,6 +1,7 @@
 "use client"
 
-import { Noto_Serif, Manrope } from "next/font/google"
+import localFont from "next/font/local"
+import { Manrope } from "next/font/google"
 import "./globals.css"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
@@ -9,17 +10,18 @@ import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { Toaster } from "@/components/ui/toast"
 
-const notoSerif = Noto_Serif({
-  subsets: ["latin"],
-  variable: "--font-noto-serif",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+const elMessiri = localFont({
+  src: "../../public/fonts/ElMessiri-Variable.ttf",
+  variable: "--font-el-messiri",
+  weight: "400 700",
+  display: "swap",
 })
 
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
   weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
 })
 
 export default function RootLayout({
@@ -40,7 +42,7 @@ export default function RootLayout({
   )
 
   return (
-    <html lang="es" className={`${notoSerif.variable} ${manrope.variable}`}>
+    <html lang="es" className={`${elMessiri.variable} ${manrope.variable}`}>
       <body className="min-h-screen bg-surface flex flex-col font-sans text-on-surface">
         <QueryClientProvider client={queryClient}>
           <Navbar />

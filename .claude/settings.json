@@ -11,7 +11,9 @@
       "mcp__stitch__get_screen",
       "WebFetch(domain:contribution.usercontent.google.com)",
       "Bash(npx tailwindcss:*)",
-      "Bash(node -e \"const config = require\\(''''./tailwind.config.ts''''\\); console.log\\(JSON.stringify\\(config, null, 2\\)\\)\")"
+      "Bash(node -e \"const config = require\\(''''./tailwind.config.ts''''\\); console.log\\(JSON.stringify\\(config, null, 2\\)\\)\")",
+      "Bash(ls /home/javier/Desktop/Proyectos/pelu-store/frontend/.env*)",
+      "Bash(ls /home/javier/Desktop/Proyectos/pelu-store/docker-compose*.yml)"
     ]
   }
 }
